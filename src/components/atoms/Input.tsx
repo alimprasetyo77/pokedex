@@ -4,7 +4,7 @@ const Input = ({ className = "", ...props }: InputHTMLAttributes<HTMLInputElemen
   return (
     <input
       className={`
-        w-full px-3.5 h-8 text-sm text-gray-900 bg-white border border-gray-300 rounded-lg 
+        w-full px-3.5 h-8 text-sm text-gray-900 bg-slate-50 border border-gray-300 rounded-lg 
         shadow-sm transition duration-200 ease-in-out
         placeholder:text-gray-400
         focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100

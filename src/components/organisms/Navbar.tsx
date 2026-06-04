@@ -1,12 +1,17 @@
-import { useState } from "react";
 import Searchbar from "../molecules/Searchbar";
 
-export default function Navbar() {
-  const [searchTerm, setSearchTerm] = useState("");
+interface NavbarProps {
+  onSearch: (value: string) => void;
+}
+
+export default function Navbar({ onSearch }: NavbarProps) {
   return (
-    <div className="flex items-center justify-center shadow p-4 bg-white">
-      <Searchbar onSearch={(v) => setSearchTerm(v)} />
-      <span className="text-xs">{searchTerm ? `${searchTerm}` : ""}</span>
+    <div className="flex items-center justify-center  border-b border-gray-200 p-4 bg-white">
+      <Searchbar
+        onSearch={(v) => {
+          onSearch?.(v);
+        }}
+      />
     </div>
   );
 }

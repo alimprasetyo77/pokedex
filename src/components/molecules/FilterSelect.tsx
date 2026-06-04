@@ -8,14 +8,15 @@ interface Option {
 interface FilterSelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
   options: Option[];
   placeholder?: string;
+  onFilter: (value: string) => void;
 }
 
-export default function FilterSelect({ options, placeholder, className = "", ...props }: FilterSelectProps) {
+export default function FilterSelect({ options, placeholder, className = "", onFilter, ...props }: FilterSelectProps) {
   return (
     <select
       className={`
-        w-full px-3.5 py-2 text-sm text-gray-900 bg-white border border-gray-300 rounded-lg 
-        shadow-sm transition duration-200 ease-in-out
+        w-full px-3.5 py-2 text-sm text-gray-900 bg-slate-50 border border-gray-200 rounded-lg 
+        transition duration-200 ease-in-out
         focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100
         disabled:bg-gray-50 disabled:text-gray-400 disabled:cursor-not-allowed
         cursor-pointer appearance-none
@@ -23,7 +24,8 @@ export default function FilterSelect({ options, placeholder, className = "", ...
         bg-size-[0.65rem_auto] bg-position-[right_0.85rem_center] bg-no-repeat pr-10
         ${className}
       `}
-      {...props}>
+      {...props}
+      onChange={(e) => onFilter(e.target.value)}>
       {placeholder && (
         <option value="" disabled selected hidden>
           {placeholder}
